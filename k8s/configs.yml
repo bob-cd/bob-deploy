@@ -5,6 +5,5 @@ metadata:
   name: system-config
 data:
   BOB_STORAGE_URLS: nats://bob-db:4222
-  BOB_QUEUE_URL: amqp://bob-queue:5672
-  BOB_STREAM_URL: rabbitmq-stream://guest:guest@bob-queue:5552/%2f
-  BOB_QUEUE_API_URL: http://bob-queue:15672/api
+  BOB_QUEUE_URL: nats://bob-db:4222
+  BOB_STREAM_URL: nats://bob-db:4222

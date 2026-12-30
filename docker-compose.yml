@@ -7,12 +7,10 @@ services:
       - bob-net
     depends_on:
       - storage
-      - queue
     environment:
       BOB_STORAGE_URLS: nats://storage:4222
-      BOB_QUEUE_URL: amqp://queue:5672
-      BOB_STREAM_URL: rabbitmq-stream://guest:guest@queue:5552/%2f
-      BOB_QUEUE_API_URL: http://queue:15672/api
+      BOB_QUEUE_URL: nats://storage:4222
+      BOB_STREAM_URL: nats://storage:4222
     user: podman
     devices:
       - /dev/fuse
@@ -31,30 +29,11 @@ services:
     networks:
       - bob-net
     depends_on:
-      - queue
       - storage
     environment:
       BOB_STORAGE_URLS: nats://storage:4222
-      BOB_QUEUE_URL: amqp://queue:5672
-      BOB_STREAM_URL: rabbitmq-stream://guest:guest@queue:5552/%2f
-      BOB_QUEUE_API_URL: http://queue:15672/api
-
-  queue:
-    image: docker.io/library/rabbitmq:4-management-alpine
-    entrypoint: sh
-    command:
-      - -c
-      - rabbitmq-plugins enable --offline rabbitmq_stream && rabbitmq-server
-    networks:
-      - bob-net
-    ports:
-      - 5672:5672
-      - 15672:15672
-      - 5552:5552
-    volumes:
-      - queuedata:/var/lib/rabbitmq/mnesia
-    environment:
-      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: -rabbitmq_stream advertised_host queue
+      BOB_QUEUE_URL: nats://storage:4222
+      BOB_STREAM_URL: nats://storage:4222
 
   storage:
     image: docker.io/library/nats
@@ -99,4 +78,3 @@ volumes:
   dbdata:
   artifactdata:
   logs:
-  queuedata:
